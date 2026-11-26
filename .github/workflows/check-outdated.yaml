@@ -27,7 +27,7 @@ jobs:
     if: ${{ always() && ((github.event_name == 'workflow_dispatch') || (github.event_name == 'schedule')) }}
     steps:
       - name: check-outdated verdict
-        uses: projectfile-org/actions/event@e66aa32ef07dc2e4a8e18dfdc92fa49e0f71baea # v1
+        uses: projectfile-org/actions/event@3dc2dc5fd14b25000fdcd2079d7ba79671a2f765 # v1
         with:
           goal: check-outdated
           needs: |-
