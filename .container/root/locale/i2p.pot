@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: i2p development\n"
+"Project-Id-Version: i2p 0.10.9-15-g606d973\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/f5m-i2p/issues\n"
-"POT-Creation-Date: 2026-10-17 04:52+0000\n"
+"POT-Creation-Date: 2026-11-27 22:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,28 +24,57 @@ msgstr ""
 msgid "Export %s"
 msgstr ""
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:11
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:24
+msgid ""
+"Removed the env-driven eepsite drop-in, eepsites are declared by site now: %s"
+msgstr ""
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:33
+msgid "Eepsites disabled, dropped their tunnels"
+msgstr ""
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:39
 msgid "Creating eepsite directory"
 msgstr ""
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:20
-msgid "Loading eepsite identity from secret %s"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:53
+msgid "Skipping mirror file with an unusable site name: %s"
 msgstr ""
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:24
-msgid "No eepsite identity at %s, I2P will generate on first tunnel start"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:68
+msgid "Skipping malformed mirror file, unknown key in %s: %s"
 msgstr ""
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:30
-msgid "Existing eepsite identity found at %s"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:76
+msgid "Skipping mirror file without a host:port target: %s"
 msgstr ""
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:35
-msgid "Eepsite destination: %s"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:87
+msgid "No eepsite target: set F5M_I2P_EEPSITE_TARGET or mount a mirrors.d site"
 msgstr ""
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:37
-msgid "Eepsite .b32.i2p address will be available after tunnel startup"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:104
+msgid "Loading eepsite identity for %s from secret %s"
+msgstr ""
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:108
+msgid "No eepsite identity for %s, I2P will generate one on first tunnel start"
+msgstr ""
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:145
+msgid "Eepsite %s destination: %s (key %s)"
+msgstr ""
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:147
+msgid "Eepsite %s identity at %s, .b32.i2p available after tunnel startup"
+msgstr ""
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:157
+msgid "Dropped the tunnel of a site that is no longer declared: %s"
+msgstr ""
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:161
+msgid "Rendered %s eepsite tunnels into %s"
 msgstr ""
 
 #: .container/user/entrypoint.d/210-prepare-subscriptions.sh:12
@@ -102,23 +131,23 @@ msgid "Keeping existing reseed proxy settings"
 msgstr ""
 
 #: .container/user/entrypoint.d/250-apply-env-config.sh:15
-#: .container/user/entrypoint.d/250-apply-env-config.sh:60
+#: .container/user/entrypoint.d/250-apply-env-config.sh:68
 msgid "Rendered config missing, cannot apply it: %s"
 msgstr ""
 
-#: .container/user/entrypoint.d/250-apply-env-config.sh:50
+#: .container/user/entrypoint.d/250-apply-env-config.sh:57
 msgid "Drop-in not rendered by this image, review it: %s"
 msgstr ""
 
-#: .container/user/entrypoint.d/250-apply-env-config.sh:52
+#: .container/user/entrypoint.d/250-apply-env-config.sh:60
 msgid "Applied %s rendered entries as drop-ins in %s"
 msgstr ""
 
-#: .container/user/entrypoint.d/250-apply-env-config.sh:66
+#: .container/user/entrypoint.d/250-apply-env-config.sh:74
 msgid "Seeded %s from the rendered config"
 msgstr ""
 
-#: .container/user/entrypoint.d/250-apply-env-config.sh:92
+#: .container/user/entrypoint.d/250-apply-env-config.sh:100
 msgid "Re-applied %s env-owned keys to %s"
 msgstr ""
 
@@ -171,19 +200,15 @@ msgid "Generating I2P eepsite identity key"
 msgstr ""
 
 #: .container/user/command.d/generate-eepsite-key:19
-msgid "Using i2pd for key generation"
-msgstr ""
-
-#: .container/user/command.d/generate-eepsite-key:27
 msgid "Using I2P Java for key generation"
 msgstr ""
 
-#: .container/user/command.d/generate-eepsite-key:47
-msgid "Eepsite key generated successfully"
+#: .container/user/command.d/generate-eepsite-key:29
+msgid "Failed to generate eepsite key: I2P Java is the only supported source"
 msgstr ""
 
-#: .container/user/command.d/generate-eepsite-key:49
-msgid "Failed to generate eepsite key"
+#: .container/user/command.d/generate-eepsite-key:36
+msgid "Eepsite key generated successfully"
 msgstr ""
 
 #: .container/user/test.d/2200-check-console-home.sh:18
@@ -266,16 +291,25 @@ msgstr ""
 msgid "Eepsite disabled, skipping tunnel check"
 msgstr ""
 
-#: .container/user/test.d/2500-check-eepsite-tunnel.sh:22
-msgid "Eepsite tunnel not applied: %s"
-msgstr ""
-
-#: .container/user/test.d/2500-check-eepsite-tunnel.sh:29
+#: .container/user/test.d/2500-check-eepsite-tunnel.sh:28
 msgid "Eepsite key file is not absolute: %s"
 msgstr ""
 
-#: .container/user/test.d/2500-check-eepsite-tunnel.sh:33
-msgid "Eepsite tunnel is configured with an absolute key path (%s)"
+#: .container/user/test.d/2500-check-eepsite-tunnel.sh:31
+msgid "Eepsite tunnel %s is configured with an absolute key path (%s)"
+msgstr ""
+
+#: .container/user/test.d/2500-check-eepsite-tunnel.sh:35
+msgid "No eepsite tunnel applied in %s"
+msgstr ""
+
+#: .container/user/test.d/2500-check-eepsite-tunnel.sh:39
+msgid "Eepsite tunnels are applied in the router dir (%s)"
+msgstr ""
+
+#: .container/user/test.d/2550-check-mirrors.sh:71
+msgid ""
+"mirrors.d eepsites: empty, two sites and a malformed file behave as declared"
 msgstr ""
 
 #: .container/user/test.d/2600-check-subscriptions.sh:14

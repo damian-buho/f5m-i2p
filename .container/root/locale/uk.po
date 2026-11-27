@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: f5m-i2p\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/f5m-i2p/issues\n"
-"POT-Creation-Date: 2026-10-17 04:52+0000\n"
+"POT-Creation-Date: 2026-11-27 22:20+0000\n"
 "PO-Revision-Date: 2026-02-18 00:00+0000\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -26,31 +26,62 @@ msgstr "Підготовка файлу відповіді"
 msgid "Export %s"
 msgstr "Експортувати %s"
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:11
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:24
+msgid ""
+"Removed the env-driven eepsite drop-in, eepsites are declared by site now: %s"
+msgstr ""
+"Видалено drop-in eepsite зі змінних середовища, eepsites тепер оголошуються "
+"сайтом: %s"
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:33
+msgid "Eepsites disabled, dropped their tunnels"
+msgstr "Eepsites вимкнено, їхні тунелі видалено"
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:39
 msgid "Creating eepsite directory"
 msgstr "Створення директорії eepsite"
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:20
-msgid "Loading eepsite identity from secret %s"
-msgstr "Завантаження ідентифікації eepsite з секрету %s"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:53
+msgid "Skipping mirror file with an unusable site name: %s"
+msgstr "Пропускаю файл дзеркал з непридатною назвою сайту: %s"
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:24
-msgid "No eepsite identity at %s, I2P will generate on first tunnel start"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:68
+msgid "Skipping malformed mirror file, unknown key in %s: %s"
+msgstr "Пропускаю пошкоджений файл дзеркал, невідомий ключ в %s: %s"
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:76
+msgid "Skipping mirror file without a host:port target: %s"
+msgstr "Пропускаю файл дзеркал без цілі host:port: %s"
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:87
+msgid "No eepsite target: set F5M_I2P_EEPSITE_TARGET or mount a mirrors.d site"
+msgstr "Немає цілі eepsite: задайте F5M_I2P_EEPSITE_TARGET або змонтуйте сайт mirrors.d"
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:104
+msgid "Loading eepsite identity for %s from secret %s"
+msgstr "Завантаження ідентичності eepsite для %s з секрету %s"
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:108
+msgid "No eepsite identity for %s, I2P will generate one on first tunnel start"
 msgstr ""
 "Ідентичності eepsite в %s немає, I2P згенерує її під час першого запуску "
 "тунелю"
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:30
-msgid "Existing eepsite identity found at %s"
-msgstr "Знайдено наявну ідентичність eepsite в %s"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:145
+msgid "Eepsite %s destination: %s (key %s)"
+msgstr "Призначення eepsite %s: %s (ключ %s)"
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:35
-msgid "Eepsite destination: %s"
-msgstr "Призначення eepsite: %s"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:147
+msgid "Eepsite %s identity at %s, .b32.i2p available after tunnel startup"
+msgstr "Ідентичність eepsite %s у %s, адреса .b32.i2p буде доступна після запуску тунелю"
 
-#: .container/user/entrypoint.d/200-prepare-eepsite.sh:37
-msgid "Eepsite .b32.i2p address will be available after tunnel startup"
-msgstr "Адреса .b32.i2p буде доступна після запуску тунелю"
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:157
+msgid "Dropped the tunnel of a site that is no longer declared: %s"
+msgstr "Видалено тунель сайту, який більше не оголошено: %s"
+
+#: .container/user/entrypoint.d/200-prepare-eepsites.sh:161
+msgid "Rendered %s eepsite tunnels into %s"
+msgstr "Відтворено тунелів eepsite %s у %s"
 
 #: .container/user/entrypoint.d/210-prepare-subscriptions.sh:12
 msgid "Keeping existing addressbook subscriptions at %s"
@@ -108,23 +139,23 @@ msgid "Keeping existing reseed proxy settings"
 msgstr "Зберігаю наявні налаштування проксі ресиду"
 
 #: .container/user/entrypoint.d/250-apply-env-config.sh:15
-#: .container/user/entrypoint.d/250-apply-env-config.sh:60
+#: .container/user/entrypoint.d/250-apply-env-config.sh:68
 msgid "Rendered config missing, cannot apply it: %s"
 msgstr "Відтворена конфігурація відсутня, застосувати її неможливо: %s"
 
-#: .container/user/entrypoint.d/250-apply-env-config.sh:50
+#: .container/user/entrypoint.d/250-apply-env-config.sh:57
 msgid "Drop-in not rendered by this image, review it: %s"
 msgstr "Цей drop-in не відтворено цим образом, перегляньте його: %s"
 
-#: .container/user/entrypoint.d/250-apply-env-config.sh:52
+#: .container/user/entrypoint.d/250-apply-env-config.sh:60
 msgid "Applied %s rendered entries as drop-ins in %s"
 msgstr "Застосовано %s відтворених записів як drop-in у %s"
 
-#: .container/user/entrypoint.d/250-apply-env-config.sh:66
+#: .container/user/entrypoint.d/250-apply-env-config.sh:74
 msgid "Seeded %s from the rendered config"
 msgstr "Ініціалізовано %s з відтвореної конфігурації"
 
-#: .container/user/entrypoint.d/250-apply-env-config.sh:92
+#: .container/user/entrypoint.d/250-apply-env-config.sh:100
 msgid "Re-applied %s env-owned keys to %s"
 msgstr "Повторно застосовано %s ключів середовища до %s"
 
@@ -181,20 +212,16 @@ msgid "Generating I2P eepsite identity key"
 msgstr "Генерація ключа ідентичності eepsite I2P"
 
 #: .container/user/command.d/generate-eepsite-key:19
-msgid "Using i2pd for key generation"
-msgstr "Для генерації ключа використовується i2pd"
-
-#: .container/user/command.d/generate-eepsite-key:27
 msgid "Using I2P Java for key generation"
 msgstr "Для генерації ключа використовується I2P Java"
 
-#: .container/user/command.d/generate-eepsite-key:47
+#: .container/user/command.d/generate-eepsite-key:29
+msgid "Failed to generate eepsite key: I2P Java is the only supported source"
+msgstr "Не вдалося згенерувати ключ eepsite: єдиним джерелом, що підтримується, є I2P Java"
+
+#: .container/user/command.d/generate-eepsite-key:36
 msgid "Eepsite key generated successfully"
 msgstr "Ключ eepsite успішно згенеровано"
-
-#: .container/user/command.d/generate-eepsite-key:49
-msgid "Failed to generate eepsite key"
-msgstr "Не вдалося згенерувати ключ eepsite"
 
 #: .container/user/test.d/2200-check-console-home.sh:18
 msgid "Console root opened the setup wizard (%s)"
@@ -277,17 +304,28 @@ msgstr "Набір змінних відповідає своїм читачам
 msgid "Eepsite disabled, skipping tunnel check"
 msgstr "Eepsite вимкнено, перевірку тунелю пропущено"
 
-#: .container/user/test.d/2500-check-eepsite-tunnel.sh:22
-msgid "Eepsite tunnel not applied: %s"
-msgstr "Тунель eepsite не застосовано: %s"
-
-#: .container/user/test.d/2500-check-eepsite-tunnel.sh:29
+#: .container/user/test.d/2500-check-eepsite-tunnel.sh:28
 msgid "Eepsite key file is not absolute: %s"
 msgstr "Файл ключа eepsite не є абсолютним: %s"
 
-#: .container/user/test.d/2500-check-eepsite-tunnel.sh:33
-msgid "Eepsite tunnel is configured with an absolute key path (%s)"
-msgstr "Тунель eepsite налаштовано з абсолютним шляхом до ключа (%s)"
+#: .container/user/test.d/2500-check-eepsite-tunnel.sh:31
+msgid "Eepsite tunnel %s is configured with an absolute key path (%s)"
+msgstr "Тунель eepsite %s налаштовано з абсолютним шляхом до ключа (%s)"
+
+#: .container/user/test.d/2500-check-eepsite-tunnel.sh:35
+msgid "No eepsite tunnel applied in %s"
+msgstr "Тунель eepsite не застосовано: %s"
+
+#: .container/user/test.d/2500-check-eepsite-tunnel.sh:39
+msgid "Eepsite tunnels are applied in the router dir (%s)"
+msgstr "Тунелі eepsite застосовано в каталозі маршрутизатора (%s)"
+
+#: .container/user/test.d/2550-check-mirrors.sh:71
+msgid ""
+"mirrors.d eepsites: empty, two sites and a malformed file behave as declared"
+msgstr ""
+"Eepsites у mirrors.d: порожній каталог, два сайти та пошкоджений файл "
+"поводяться як оголошено"
 
 #: .container/user/test.d/2600-check-subscriptions.sh:14
 msgid "Addressbook subscriptions missing or empty: %s"
@@ -344,6 +382,12 @@ msgstr "Немає сертифіката підписувача ресиду: %
 #: .container/user/test.d/2900-check-reseed-signer.sh:18
 msgid "Reseed signer certificate ships (%s)"
 msgstr "Сертифікат підписувача ресиду постачається (%s)"
+
+#~ msgid "Existing eepsite identity found at %s"
+#~ msgstr "Знайдено наявну ідентичність eepsite в %s"
+
+#~ msgid "Using i2pd for key generation"
+#~ msgstr "Для генерації ключа використовується i2pd"
 
 #~ msgid "I2P console check skipped (F5M_I2P_CONSOLE_PORT not configured)"
 #~ msgstr ""
