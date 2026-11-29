@@ -264,13 +264,65 @@ jobs:
           pf-cli-image: ${{ vars.PF_CLI_IMAGE || format('{0}/cli:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/projectfile-org', env.M6E_TAG) }}
           mount-cache-key: ci-cache-mounts-
           mount-cache-restore-keys: ci-cache-mounts-
+  image-is-clean:
+    runs-on: ubuntu-26.04
+    needs: ["image-is-built", "release-tag"]
+    if: ${{ !cancelled() && needs.image-is-built.result == 'success' && needs.release-tag.result == 'success' && (needs.release-tag.outputs.tag != '') }}
+    env:
+      M6E_IMAGE_ARCHIVE: image-${{ github.run_id }}.tar
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        if: vars.CI_SKIP_IMAGE_IS_BUILT != 'true' && vars.CI_SKIP_CONTAINER_BUILD != 'true'
+        with:
+          name: image-${{ github.run_id }}
+      - name: stamp clamav-db
+        id: stamp-clamav-db
+        if: vars.CI_SKIP_IMAGE_IS_CLEAN != 'true' && vars.CI_SKIP_CLAMAV_SCAN_TAR != 'true'
+        run: echo "stamp=$(( $(date -u +%s) / 28800 ))" >> "$GITHUB_OUTPUT"
+      - name: restore clamav-db
+        id: restore-clamav-db
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        if: vars.CI_SKIP_IMAGE_IS_CLEAN != 'true' && vars.CI_SKIP_CLAMAV_SCAN_TAR != 'true'
+        with:
+          path: ${{ runner.temp }}/ci-cache/clamav-db
+          key: ci-cache-clamav-db-${{ steps.stamp-clamav-db.outputs.stamp }}
+          restore-keys: |
+            ci-cache-clamav-db-
+      - name: clamav-scan-tar
+        if: vars.CI_SKIP_IMAGE_IS_CLEAN != 'true' && vars.CI_SKIP_CLAMAV_SCAN_TAR != 'true'
+        uses: projectfile-org/actions/run-tool@711f437b2371ba86da564452390b7e885c2d788a # v1
+        with:
+          image: ${{ vars.D9T_MISC_TOOLS_IMAGE || format('{0}/d9t/misc-tools', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho') }}
+          version: ${{ env.M6E_TAG }}
+          run: auto-clamav tar
+          env: |-
+            M6E_IMAGE_ARCHIVE=image-${{ github.run_id }}.tar
+            M6E_SHARED_CACHE=N
+          mounts: ${{ runner.temp }}/ci-cache/clamav-db:/app/.cache/clamav:rw
+      - name: save clamav-db
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        if: (vars.CI_SKIP_IMAGE_IS_CLEAN != 'true' && vars.CI_SKIP_CLAMAV_SCAN_TAR != 'true') && steps.restore-clamav-db.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/ci-cache/clamav-db
+          key: ci-cache-clamav-db-${{ steps.stamp-clamav-db.outputs.stamp }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        if: ${{ always() }}
+        with:
+          name: reports-image-is-clean-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: warn
+          overwrite: true
   image-is-published:
     runs-on: ubuntu-26.04
-    needs: ["container-is-verified", "documentation-passes-lint", "image-has-sbom", "image-is-built", "image-is-secure", "projectfile-is-ok", "release-tag", "runner-is-ready", "signing-is-ready", "source-is-compliant", "source-is-secure", "source-passes-lint"]
+    needs: ["container-is-verified", "documentation-passes-lint", "image-has-sbom", "image-is-built", "image-is-clean", "image-is-secure", "projectfile-is-ok", "release-tag", "runner-is-ready", "signing-is-ready", "source-is-clean", "source-is-compliant", "source-is-secure", "source-passes-lint"]
     permissions:
       contents: read
       packages: write
-    if: ${{ !cancelled() && needs.container-is-verified.result == 'success' && needs.documentation-passes-lint.result == 'success' && (needs.image-has-sbom.result == 'success' || (needs.image-has-sbom.result == 'skipped' && !(needs.release-tag.outputs.tag != ''))) && needs.image-is-built.result == 'success' && needs.image-is-secure.result == 'success' && needs.projectfile-is-ok.result == 'success' && needs.release-tag.result == 'success' && needs.runner-is-ready.result == 'success' && needs.signing-is-ready.result == 'success' && needs.source-is-compliant.result == 'success' && needs.source-is-secure.result == 'success' && needs.source-passes-lint.result == 'success' && ((startsWith(github.ref, 'refs/heads/')) || (needs.release-tag.outputs.tag != '')) }}
+    if: ${{ !cancelled() && needs.container-is-verified.result == 'success' && needs.documentation-passes-lint.result == 'success' && (needs.image-has-sbom.result == 'success' || (needs.image-has-sbom.result == 'skipped' && !(needs.release-tag.outputs.tag != ''))) && needs.image-is-built.result == 'success' && (needs.image-is-clean.result == 'success' || (needs.image-is-clean.result == 'skipped' && !(needs.release-tag.outputs.tag != ''))) && needs.image-is-secure.result == 'success' && needs.projectfile-is-ok.result == 'success' && needs.release-tag.result == 'success' && needs.runner-is-ready.result == 'success' && needs.signing-is-ready.result == 'success' && (needs.source-is-clean.result == 'success' || (needs.source-is-clean.result == 'skipped' && !(needs.release-tag.outputs.tag != ''))) && needs.source-is-compliant.result == 'success' && needs.source-is-secure.result == 'success' && needs.source-passes-lint.result == 'success' && ((startsWith(github.ref, 'refs/heads/')) || (needs.release-tag.outputs.tag != '')) }}
     strategy:
       matrix:
         M6E_PUBLISH_SINK: ["ghcr"]
@@ -334,10 +386,10 @@ jobs:
           sink: ${{ matrix.M6E_PUBLISH_SINK }}
       - name: cosign-key-file-attest
         if: (needs.release-tag.outputs.tag != '') && (vars.CI_ONLY_M6E_PUBLISH_SINK == '' || contains(format(',{0},', vars.CI_ONLY_M6E_PUBLISH_SINK), format(',{0},', matrix.M6E_PUBLISH_SINK))) && vars.CI_SKIP_IMAGE_IS_ATTESTED != 'true' && vars.CI_SKIP_COSIGN_KEY_FILE_ATTEST != 'true'
-        run: .makefile/b19/scripts/cosign-key-file.sh
+        run: .makefile/core/scripts/cosign-key-file.sh
       - name: cosign-key-file-sign
         if: (needs.release-tag.outputs.tag != '') && (vars.CI_ONLY_M6E_PUBLISH_SINK == '' || contains(format(',{0},', vars.CI_ONLY_M6E_PUBLISH_SINK), format(',{0},', matrix.M6E_PUBLISH_SINK))) && vars.CI_SKIP_IMAGE_IS_SIGNED != 'true' && vars.CI_SKIP_COSIGN_KEY_FILE_SIGN != 'true'
-        run: .makefile/b19/scripts/cosign-key-file.sh
+        run: .makefile/core/scripts/cosign-key-file.sh
       - name: cosign-sbom-attest
         if: (needs.release-tag.outputs.tag != '') && (vars.CI_ONLY_M6E_PUBLISH_SINK == '' || contains(format(',{0},', vars.CI_ONLY_M6E_PUBLISH_SINK), format(',{0},', matrix.M6E_PUBLISH_SINK))) && vars.CI_SKIP_IMAGE_IS_ATTESTED != 'true' && vars.CI_SKIP_COSIGN_SBOM_ATTEST != 'true'
         uses: projectfile-org/actions/run-tool@711f437b2371ba86da564452390b7e885c2d788a # v1
@@ -372,36 +424,6 @@ jobs:
         if: vars.CI_SKIP_IMAGE_IS_BUILT != 'true' && vars.CI_SKIP_CONTAINER_BUILD != 'true'
         with:
           name: image-${{ github.run_id }}
-      - name: stamp clamav-db
-        id: stamp-clamav-db
-        if: vars.CI_SKIP_IMAGE_IS_SECURE != 'true' && vars.CI_SKIP_CLAMAV_SCAN_TAR != 'true'
-        run: echo "stamp=$(( $(date -u +%s) / 28800 ))" >> "$GITHUB_OUTPUT"
-      - name: restore clamav-db
-        id: restore-clamav-db
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
-        if: vars.CI_SKIP_IMAGE_IS_SECURE != 'true' && vars.CI_SKIP_CLAMAV_SCAN_TAR != 'true'
-        with:
-          path: ${{ runner.temp }}/ci-cache/clamav-db
-          key: ci-cache-clamav-db-${{ steps.stamp-clamav-db.outputs.stamp }}
-          restore-keys: |
-            ci-cache-clamav-db-
-      - name: clamav-scan-tar
-        if: vars.CI_SKIP_IMAGE_IS_SECURE != 'true' && vars.CI_SKIP_CLAMAV_SCAN_TAR != 'true'
-        uses: projectfile-org/actions/run-tool@711f437b2371ba86da564452390b7e885c2d788a # v1
-        with:
-          image: ${{ vars.D9T_MISC_TOOLS_IMAGE || format('{0}/d9t/misc-tools', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho') }}
-          version: ${{ env.M6E_TAG }}
-          run: auto-clamav tar
-          env: |-
-            M6E_IMAGE_ARCHIVE=image-${{ github.run_id }}.tar
-            M6E_SHARED_CACHE=N
-          mounts: ${{ runner.temp }}/ci-cache/clamav-db:/app/.cache/clamav:rw
-      - name: save clamav-db
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
-        if: (vars.CI_SKIP_IMAGE_IS_SECURE != 'true' && vars.CI_SKIP_CLAMAV_SCAN_TAR != 'true') && steps.restore-clamav-db.outputs.cache-hit != 'true'
-        with:
-          path: ${{ runner.temp }}/ci-cache/clamav-db
-          key: ci-cache-clamav-db-${{ steps.stamp-clamav-db.outputs.stamp }}
       - name: stamp grype-db
         id: stamp-grype-db
         if: (!cancelled()) && vars.CI_SKIP_IMAGE_IS_SECURE != 'true' && vars.CI_SKIP_GRYPE_SCAN_TAR != 'true'
@@ -506,7 +528,7 @@ jobs:
           run: pf-cli validate
   published:
     runs-on: ubuntu-26.04
-    needs: ["container-is-verified", "documentation-passes-lint", "image-has-sbom", "image-is-built", "image-is-published", "image-is-secure", "projectfile-is-ok", "projectfile-is-valid", "release-is-published", "release-notes-are-published", "release-tag", "runner-is-ready", "signing-is-ready", "source-is-compliant", "source-is-secure", "source-passes-lint"]
+    needs: ["container-is-verified", "documentation-passes-lint", "image-has-sbom", "image-is-built", "image-is-clean", "image-is-published", "image-is-secure", "projectfile-is-ok", "projectfile-is-valid", "release-is-published", "release-notes-are-published", "release-tag", "runner-is-ready", "signing-is-ready", "source-is-clean", "source-is-compliant", "source-is-secure", "source-passes-lint"]
     if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository) }}
     steps:
       - name: published verdict
@@ -518,6 +540,7 @@ jobs:
             documentation-passes-lint=${{ needs.documentation-passes-lint.result }}
             image-has-sbom=${{ needs.image-has-sbom.result }}
             image-is-built=${{ needs.image-is-built.result }}
+            image-is-clean=${{ needs.image-is-clean.result }}
             image-is-published=${{ needs.image-is-published.result }}
             image-is-secure=${{ needs.image-is-secure.result }}
             projectfile-is-ok=${{ needs.projectfile-is-ok.result }}
@@ -527,6 +550,7 @@ jobs:
             release-tag=${{ needs.release-tag.result }}
             runner-is-ready=${{ needs.runner-is-ready.result }}
             signing-is-ready=${{ needs.signing-is-ready.result }}
+            source-is-clean=${{ needs.source-is-clean.result }}
             source-is-compliant=${{ needs.source-is-compliant.result }}
             source-is-secure=${{ needs.source-is-secure.result }}
             source-passes-lint=${{ needs.source-passes-lint.result }}
@@ -655,7 +679,7 @@ jobs:
           persist-credentials: false
       - name: cosign-key-file-preflight
         if: vars.CI_SKIP_SIGNING_IS_READY != 'true' && vars.CI_SKIP_COSIGN_KEY_FILE_PREFLIGHT != 'true'
-        run: .makefile/b19/scripts/cosign-key-file.sh
+        run: .makefile/core/scripts/cosign-key-file.sh
       - name: cosign-preflight
         if: vars.CI_SKIP_SIGNING_IS_READY != 'true' && vars.CI_SKIP_COSIGN_PREFLIGHT != 'true'
         uses: projectfile-org/actions/run-tool@711f437b2371ba86da564452390b7e885c2d788a # v1
@@ -665,6 +689,51 @@ jobs:
           run: auto-cosign preflight
           env: |-
             COSIGN_PASSWORD=${{ secrets.COSIGN_PASSWORD }}
+  source-is-clean:
+    runs-on: ubuntu-26.04
+    needs: ["release-tag", "runner-is-ready", "signing-is-ready"]
+    if: ${{ !cancelled() && needs.release-tag.result == 'success' && needs.runner-is-ready.result == 'success' && needs.signing-is-ready.result == 'success' && (needs.release-tag.outputs.tag != '') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: stamp clamav-db
+        id: stamp-clamav-db
+        if: vars.CI_SKIP_SOURCE_IS_CLEAN != 'true' && vars.CI_SKIP_CLAMAV_SCAN_SOURCE != 'true'
+        run: echo "stamp=$(( $(date -u +%s) / 28800 ))" >> "$GITHUB_OUTPUT"
+      - name: restore clamav-db
+        id: restore-clamav-db
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        if: vars.CI_SKIP_SOURCE_IS_CLEAN != 'true' && vars.CI_SKIP_CLAMAV_SCAN_SOURCE != 'true'
+        with:
+          path: ${{ runner.temp }}/ci-cache/clamav-db
+          key: ci-cache-clamav-db-${{ steps.stamp-clamav-db.outputs.stamp }}
+          restore-keys: |
+            ci-cache-clamav-db-
+      - name: clamav-scan-source
+        if: vars.CI_SKIP_SOURCE_IS_CLEAN != 'true' && vars.CI_SKIP_CLAMAV_SCAN_SOURCE != 'true'
+        uses: projectfile-org/actions/run-tool@711f437b2371ba86da564452390b7e885c2d788a # v1
+        with:
+          image: ${{ vars.D9T_MISC_TOOLS_IMAGE || format('{0}/d9t/misc-tools', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho') }}
+          version: ${{ env.M6E_TAG }}
+          run: auto-clamav fs
+          env: |-
+            M6E_SHARED_CACHE=N
+          mounts: ${{ runner.temp }}/ci-cache/clamav-db:/app/.cache/clamav:rw
+      - name: save clamav-db
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        if: (vars.CI_SKIP_SOURCE_IS_CLEAN != 'true' && vars.CI_SKIP_CLAMAV_SCAN_SOURCE != 'true') && steps.restore-clamav-db.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/ci-cache/clamav-db
+          key: ci-cache-clamav-db-${{ steps.stamp-clamav-db.outputs.stamp }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        if: ${{ always() }}
+        with:
+          name: reports-source-is-clean-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: warn
+          overwrite: true
   source-is-compliant:
     runs-on: ubuntu-26.04
     needs: ["release-tag", "runner-is-ready", "signing-is-ready"]
@@ -700,35 +769,6 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: stamp clamav-db
-        id: stamp-clamav-db
-        if: vars.CI_SKIP_SOURCE_IS_SECURE != 'true' && vars.CI_SKIP_CLAMAV_SCAN_SOURCE != 'true'
-        run: echo "stamp=$(( $(date -u +%s) / 28800 ))" >> "$GITHUB_OUTPUT"
-      - name: restore clamav-db
-        id: restore-clamav-db
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
-        if: vars.CI_SKIP_SOURCE_IS_SECURE != 'true' && vars.CI_SKIP_CLAMAV_SCAN_SOURCE != 'true'
-        with:
-          path: ${{ runner.temp }}/ci-cache/clamav-db
-          key: ci-cache-clamav-db-${{ steps.stamp-clamav-db.outputs.stamp }}
-          restore-keys: |
-            ci-cache-clamav-db-
-      - name: clamav-scan-source
-        if: vars.CI_SKIP_SOURCE_IS_SECURE != 'true' && vars.CI_SKIP_CLAMAV_SCAN_SOURCE != 'true'
-        uses: projectfile-org/actions/run-tool@711f437b2371ba86da564452390b7e885c2d788a # v1
-        with:
-          image: ${{ vars.D9T_MISC_TOOLS_IMAGE || format('{0}/d9t/misc-tools', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho') }}
-          version: ${{ env.M6E_TAG }}
-          run: auto-clamav fs
-          env: |-
-            M6E_SHARED_CACHE=N
-          mounts: ${{ runner.temp }}/ci-cache/clamav-db:/app/.cache/clamav:rw
-      - name: save clamav-db
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
-        if: (vars.CI_SKIP_SOURCE_IS_SECURE != 'true' && vars.CI_SKIP_CLAMAV_SCAN_SOURCE != 'true') && steps.restore-clamav-db.outputs.cache-hit != 'true'
-        with:
-          path: ${{ runner.temp }}/ci-cache/clamav-db
-          key: ci-cache-clamav-db-${{ steps.stamp-clamav-db.outputs.stamp }}
       - name: stamp grype-db
         id: stamp-grype-db
         if: (!cancelled()) && vars.CI_SKIP_SOURCE_IS_SECURE != 'true' && vars.CI_SKIP_GRYPE_SCAN_SOURCE != 'true'
