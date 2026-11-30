@@ -830,6 +830,9 @@ jobs:
       - name: configuration-names-check
         if: vars.CI_SKIP_SOURCE_PASSES_LINT != 'true' && vars.CI_SKIP_CONFIGURATION_NAMES_CHECK != 'true'
         run: .makefile/container/scripts/configuration-capture.sh --names --default-lang= es uk
+      - name: dockerfile-cache-ids
+        if: vars.CI_SKIP_SOURCE_PASSES_LINT != 'true' && vars.CI_SKIP_DOCKERFILE_CACHE_IDS != 'true'
+        run: .makefile/container/scripts/dockerfile-cache-ids.sh
       - name: dockerfile-parse-buildah
         if: vars.CI_SKIP_SOURCE_PASSES_LINT != 'true' && vars.CI_SKIP_DOCKERFILE_PARSE_BUILDAH != 'true'
         run: .makefile/container/scripts/dockerfile-parse.sh buildah
