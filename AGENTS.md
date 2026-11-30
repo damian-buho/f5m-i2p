@@ -68,11 +68,11 @@ Eepsites are NOT in the template: `200-prepare-eepsites.sh` renders one `httpser
 
 ## Volume
 
-Two of them, and the split is not cosmetic: `${B19_HOME}/.i2p` is the router dir, where netDb, `router.keys.dat` (the router identity, and therefore the address), `router.info`, `peerProfiles`, `addressbook`, `i2psnark` and the rendered eepsite drop-ins are written; `${XDG_DATA_HOME}` (`/app/data`) carries the eepsite identity keys (`eepsite/<site>.dat` per `mirrors.d` site, plus `eepsite/eepPriv.dat` for the env-driven one) and the JVM tmp dir. `.container/user/build.d/volumes.deps` pre-creates both so a fresh named volume gets the right ownership, but a compose file that mounts only `/app/data` still re-bootstraps the router on every recreate — mount both. (`/app/bin/eepsite` is the installer’s stock skeleton and persists nothing.)
+Two of them, and the split is not cosmetic: `${B19_HOME}/.i2p` is the router dir, where netDb, `router.keys.dat` (the router identity, and therefore the address), `router.info`, `peerProfiles`, `addressbook`, `i2psnark` the rendered eepsite drop-ins and the JVM tmp dir are written; `${XDG_DATA_HOME}` (`/app/data`) carries the eepsite identity keys (`eepsite/<site>.dat` per `mirrors.d` site, plus `eepsite/eepPriv.dat` for the env-driven one). `.container/user/build.d/volumes.deps` pre-creates both so a fresh named volume gets the right ownership, but a compose file that mounts only `/app/data` still re-bootstraps the router on every recreate — mount both. (`/app/bin/eepsite` is the installer’s stock skeleton and persists nothing.)
 
 ## Native crypto (java.io.tmpdir)
 
-I2P extracts its native crypto libraries (`libjcpuid.so`, `libjbigi.so`) to the Java tmp dir. The b19 base sets `TMPDIR=/tmp`, which is **noexec** on hardened hosts — the libs then fail to load (`failed to map segment from shared object`) and I2P falls back to pure-Java crypto, far too slow to build tunnels. The wrapper config pins `java.io.tmpdir` to `${XDG_CACHE_HOME}/tmp` (writable AND executable); `5000-start.sh` creates it before the JVM starts.
+I2P extracts its native crypto libraries (`libjcpuid.so`, `libjbigi.so`) to the Java tmp dir. The b19 base sets `TMPDIR=/tmp`, which is **noexec** on hardened hosts — the libs then fail to load (`failed to map segment from shared object`) and I2P falls back to pure-Java crypto, far too slow to build tunnels. The wrapper config pins `java.io.tmpdir` to `${B19_HOME}/.i2p/tmp`, on the router volume (writable and executable, a read-only root included); `5000-start.sh` creates it before the JVM starts.
 
 ## Secrets
 

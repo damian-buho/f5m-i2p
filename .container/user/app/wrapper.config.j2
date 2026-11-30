@@ -36,8 +36,8 @@ wrapper.java.additional.3=--enable-native-access=ALL-UNNAMED
 # tmp dir. The default TMPDIR is /tmp, which is noexec on hardened hosts — the
 # lib then fails to load ("failed to map segment") and I2P falls back to
 # pure-Java crypto, far too slow to build tunnels. Point the tmp dir at the
-# XDG cache tree, which is writable AND executable.
-wrapper.java.additional.4=-Djava.io.tmpdir={{ ENV.XDG_CACHE_HOME }}/tmp
+# router volume, writable and executable on a read-only root too.
+wrapper.java.additional.4=-Djava.io.tmpdir={{ ENV.B19_HOME }}/.i2p/tmp
 
 # Application parameters
 wrapper.app.parameter.1=net.i2p.router.Router

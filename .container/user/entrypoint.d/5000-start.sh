@@ -9,7 +9,7 @@
     # java.io.tmpdir (wrapper.config.j2) points here so I2P's native crypto
     # libs extract to a writable AND executable dir — /tmp is noexec on hardened
     # hosts and the libs fail to load there. Create it before the JVM starts.
-    mkdir -p "${XDG_CACHE_HOME}/tmp"
+    mkdir -p "${B19_HOME}/.i2p/tmp"
     # Wrapper writes pid/log to ${B19_HOME}/.i2p (i2prouter script default) —
     # a Docker named volume first-created as root:root makes this unwritable
     # and the wrapper exits with “Permission denied” (kiota-i2p healthcheck

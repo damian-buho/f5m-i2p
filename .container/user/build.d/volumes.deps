@@ -12,4 +12,3 @@ ${B19_HOME}/.i2p
 # Eepsite identity key + cache — persisted separately in dev; kiota’s router
 # mounts only .i2p (eepsite disabled there), but local dev needs this too.
 ${XDG_DATA_HOME}
-${XDG_CACHE_HOME}/tmp
