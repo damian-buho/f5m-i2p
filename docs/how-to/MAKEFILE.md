@@ -205,6 +205,14 @@ Sync CODEOWNERS with the projectfile
 
 > Image: PF_BRIDGE_IMAGE
 
+### `pf-bridge-compose-generate`
+
+Generate the .compose/ files from the projectfile deploy configurations
+
+`pf-bridge compose --create-all`
+
+> Image: PF_BRIDGE_IMAGE
+
 ### `pf-bridge-containerignore-generate`
 
 Generate .containerignore from the projectfile
@@ -258,6 +266,14 @@ Generate .gitignore from the projectfile
 Generate .grype.yaml from the projectfile
 
 `pf-bridge vulnerabilities .grype.yaml --force`
+
+> Image: PF_BRIDGE_IMAGE
+
+### `pf-bridge-helm-generate`
+
+Generate the Helm charts under .helm/ from the projectfile
+
+`pf-bridge helm --force --create-all`
 
 > Image: PF_BRIDGE_IMAGE
 
@@ -593,6 +609,14 @@ Validate CITATION.cff against the cffr schema
 
 > Image: D9T_R_TOOLS_IMAGE
 
+### `auto-helm-lint`
+
+Lint each chart with helm, kubeconform and trivy
+
+`auto-helm-lint`
+
+> Image: D9T_GO_TOOLS_IMAGE
+
 ### `auto-html-validate`
 
 Validate HTML markup
@@ -857,6 +881,14 @@ Verify CODEOWNERS and the projectfile agree
 
 > Image: PF_BRIDGE_IMAGE
 
+### `pf-bridge-compose-check`
+
+Verify the committed .compose/ files still match the projectfile
+
+`pf-bridge compose --check`
+
+> Image: PF_BRIDGE_IMAGE
+
 ### `pf-bridge-containerignore-check`
 
 Verify .containerignore still matches the projectfile
@@ -910,6 +942,14 @@ Verify .gitignore still matches the projectfile
 Verify .grype.yaml still matches the projectfile
 
 `pf-bridge vulnerabilities .grype.yaml --check`
+
+> Image: PF_BRIDGE_IMAGE
+
+### `pf-bridge-helm-check`
+
+Verify the committed charts still match the projectfile
+
+`pf-bridge helm --check`
 
 > Image: PF_BRIDGE_IMAGE
 
@@ -1538,6 +1578,10 @@ Verify every produced artifact — the image, the binaries, the site
 Re-scan the pinned dependencies and published artifacts for new vulnerabilities
 
 > Goal — lowered to its own CI workflow.
+
+### `chart-passes-lint`
+
+Lint, render, schema-check and misconfiguration-scan every chart under .helm/
 
 ### `check-outdated`
 
