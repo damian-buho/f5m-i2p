@@ -15,6 +15,8 @@
 .env
 .fetch
 .gradle/
+.helm/*/Chart.lock
+.helm/*/charts/
 .makefile/bootstrap
 .secrets/
 .worktrees/

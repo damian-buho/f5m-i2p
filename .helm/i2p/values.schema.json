@@ -1,0 +1,13 @@
+{
+  "$comment": "pf-cli-managed: yes",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "projectfile": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "projectfile"
+  ],
+  "type": "object"
+}
