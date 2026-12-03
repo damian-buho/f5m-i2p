@@ -32,8 +32,8 @@ GHSA-355h-qmc2-wpwf
 # https://github.com/advisories/GHSA-xxh7-fcf3-rj7f
 GHSA-xxh7-fcf3-rj7f
 
-# https://osv.dev/vulnerability/KSV-0021
+# https://avd.aquasec.com/misconfig/ksv-0021
 KSV-0021
 
-# https://osv.dev/vulnerability/KSV-0116
+# https://avd.aquasec.com/misconfig/ksv-0116
 KSV-0116
