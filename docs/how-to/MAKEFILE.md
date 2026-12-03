@@ -1601,6 +1601,10 @@ Run the projectfile’s CI DAG — its goals (or every sink), keeping going past
 
 Refresh the shared grype, trivy, osv and clamav databases
 
+### `documentation-synced`
+
+Regenerate every projectfile-derived document
+
 ### `inputs-are-ok`
 
 Verify every build input — source, documentation and the projectfile
