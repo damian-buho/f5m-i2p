@@ -105,6 +105,49 @@ org:
         tag: $${M6E_BASE_IMAGE_VARIANT_PREFIX}${distro}-${series}
         registry: B19_DOCKER_REGISTRY
         ref: $${B19_DOCKER_REGISTRY}/${path}:${tag}
+    artifacts:
+      i2p:
+        kind: service
+        ports:
+          - port: 7657
+            name: console
+            protocol: tcp
+            speaks: http
+          - port: 4444
+            name: proxy
+            protocol: tcp
+            speaks: http
+    deploy:
+      default:
+        router:
+          runs: i2p
+          shape: singleton
+          size: small
+          keeps:
+            router:
+              at: /app/.i2p
+              worth: irreplaceable
+            eepsites:
+              at: /app/data
+              worth: irreplaceable
+          offers:
+            console:
+              port: console
+              to: operators
+            proxy:
+              port: proxy
+              to: units
+      dev:
+        router:
+          env:
+            F5M_I2P_EEPSITE_ENABLED: "true"
+            F5M_I2P_MIRROR_TARGET: traefik:80
+    bridge:
+      compose:
+        dev:
+          volumes:
+            - /etc/localtime:/etc/localtime:ro
+            - ./mirrors.d:/app/config/mirrors.d:ro
     conventions:
       fragments:
         parents:
