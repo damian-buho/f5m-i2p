@@ -48,29 +48,60 @@ pf-cli-managed: yes
 # pf-cli-managed: yes
 
 services:
-  i2p:
+  router:
+    # primary ref of org.projectfile.sinks
     image: docker.io/damianbuho/f5m-i2p:latest
+    # shape singleton ← org.projectfile.deploy.default.router.shape
     restart: "unless-stopped"
+    # secure default; org.projectfile.bridge.compose.example.read-only: false disables
     read_only: true
+    # secure default
     cap_drop: [ALL]
+    # secure default
     security_opt: [no-new-privileges:true]
     tmpfs:
+      # a quarter of the memory, size small ← org.projectfile.deploy.default.router.size
       - /tmp:size=256m
+      # an eighth of the memory, size small ← org.projectfile.deploy.default.router.size
       - /run/b19:size=128m
     deploy:
       resources:
         limits:
+          # size small ← org.projectfile.deploy.default.router.size
           cpus: "1.0"
+          # size small ← org.projectfile.deploy.default.router.size
           memory: 1g
     healthcheck:
+      # org.projectfile.health.combined
       test: ["CMD", "healthcheck.d"]
+    # org.projectfile.health.stop-timeout plus 10s
     stop_grace_period: 30s
+    volumes:
+      # org.projectfile.deploy.default.router.keeps.eepsites
+      - router-eepsites:/app/data
+      # org.projectfile.deploy.default.router.keeps.router
+      - router-router:/app/.i2p
+    ports:
+      # org.projectfile.deploy.default.router.offers.console, to operators
+      - "127.0.0.1:7657:7657"
+volumes:
+  # org.projectfile.deploy.default.router.keeps.eepsites
+  router-eepsites:
+    labels:
+      # org.projectfile.deploy.default.router.keeps.eepsites
+      org.projectfile.deploy.worth: "irreplaceable"
+  # org.projectfile.deploy.default.router.keeps.router
+  router-router:
+    labels:
+      # org.projectfile.deploy.default.router.keeps.router
+      org.projectfile.deploy.worth: "irreplaceable"
 ```
 
 Потім запустіть його командою `docker compose up --detach`.
 
 ## Що надає цей проєкт
 
+- **Служба** `i2p` — слухає на `7657 (console)`, `4444 (proxy)`
 - **Образ контейнера** `ghcr.io/damian-buho/f5m/i2p:latest`
 - **Образ контейнера** `damianbuho/f5m-i2p:latest`
 
@@ -98,6 +129,22 @@ docker pull damianbuho/f5m-i2p:latest
 
 ```sh
 docker pull kiota.ch/f5m/i2p:latest
+```
+
+## Використання
+
+Запустіть сервіс у фоновому режимі, опублікувавши його порти:
+
+### З GHCR
+
+```sh
+docker run --detach --publish 7657:7657/tcp --publish 4444:4444/tcp ghcr.io/damian-buho/f5m/i2p:latest
+```
+
+### З DockerHub
+
+```sh
+docker run --detach --publish 7657:7657/tcp --publish 4444:4444/tcp damianbuho/f5m-i2p:latest
 ```
 
 ## Налаштування
