@@ -59,6 +59,9 @@ services:
       - /etc/localtime:/etc/localtime:ro
       # org.projectfile.bridge.compose.dev.volumes
       - ./mirrors.d:/app/config/mirrors.d:ro
+    ports:
+      # org.projectfile.deploy.default.router.offers.console, to operators
+      - "127.0.0.1:7657:7657"
     labels:
       # org.projectfile.bridge.compose.dev.labels
       com.docker.compose.watch: "true"
