@@ -24,7 +24,7 @@ jobs:
     if: ${{ always() && (github.event_name == 'workflow_dispatch') }}
     steps:
       - name: analyzed verdict
-        uses: projectfile/actions/event@711f437b2371ba86da564452390b7e885c2d788a # v1
+        uses: projectfile/actions/event@5ebde8f75c211a8847388e668bc47b0b34a26ac6 # v1
         with:
           goal: analyzed
           needs: |-
@@ -41,7 +41,7 @@ jobs:
           persist-credentials: false
       - name: dive-scan-registry
         if: vars.CI_SKIP_IMAGE_IS_ANALYZED != 'true' && vars.CI_SKIP_DIVE_SCAN_REGISTRY != 'true'
-        uses: projectfile/actions/run-tool@711f437b2371ba86da564452390b7e885c2d788a # v1
+        uses: projectfile/actions/run-tool@5ebde8f75c211a8847388e668bc47b0b34a26ac6 # v1
         with:
           image: ${{ vars.D9T_GO_TOOLS_IMAGE || format('{0}/d9t/go-tools', vars.SOURCE_DOCKER_REGISTRY || 'kiota.ch') }}
           version: ${{ env.M6E_TAG }}
