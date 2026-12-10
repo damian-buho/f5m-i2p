@@ -9,6 +9,8 @@
 # “Permission denied” on /app/.i2p/i2p.pid (reproduced with
 # -v test-i2p-netdb:/app/.i2p). See b19/ubuntu docs/how-to/use-build.d.md#volume-directories.
 ${B19_HOME}/.i2p
+# Mount point of the shared netdb volume, pre-created for the same ownership reason
+${B19_HOME}/.i2p/netDb
 # Eepsite identity key + cache — persisted separately in dev; kiota’s router
 # mounts only .i2p (eepsite disabled there), but local dev needs this too.
 ${XDG_DATA_HOME}

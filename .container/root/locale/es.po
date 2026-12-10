@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: f5m-i2p\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/f5m-i2p/issues\n"
-"POT-Creation-Date: 2026-11-27 22:20+0000\n"
+"POT-Creation-Date: 2026-12-10 09:20+0000\n"
 "PO-Revision-Date: 2026-02-18 00:00+0000\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -54,7 +54,9 @@ msgstr "Omitiendo archivo de mirrors sin destino host:puerto: %s"
 
 #: .container/user/entrypoint.d/200-prepare-eepsites.sh:87
 msgid "No eepsite target: set F5M_I2P_EEPSITE_TARGET or mount a mirrors.d site"
-msgstr "Sin destino de eepsite: define F5M_I2P_EEPSITE_TARGET o monta un sitio mirrors.d"
+msgstr ""
+"Sin destino de eepsite: define F5M_I2P_EEPSITE_TARGET o monta un sitio "
+"mirrors.d"
 
 #: .container/user/entrypoint.d/200-prepare-eepsites.sh:104
 msgid "Loading eepsite identity for %s from secret %s"
@@ -221,7 +223,8 @@ msgstr "Usando I2P Java para generar la clave"
 
 #: .container/user/command.d/generate-eepsite-key:29
 msgid "Failed to generate eepsite key: I2P Java is the only supported source"
-msgstr "No se pudo generar la clave del eepsite: la única fuente admitida es I2P Java"
+msgstr ""
+"No se pudo generar la clave del eepsite: la única fuente admitida es I2P Java"
 
 #: .container/user/command.d/generate-eepsite-key:36
 msgid "Eepsite key generated successfully"
@@ -307,6 +310,22 @@ msgstr "La superficie de variables declarada y sus lectores no coinciden"
 msgid "Router var surface agrees with its readers (%s templates)"
 msgstr "La superficie de variables coincide con sus lectores (%s plantillas)"
 
+#: .container/user/test.d/2480-check-netdb-owner.sh:16
+msgid "%s is missing, a shared netdb volume would be created root-owned"
+msgstr ""
+"%s no existe, un volumen netdb compartido se crearía con root como propietario"
+
+#: .container/user/test.d/2480-check-netdb-owner.sh:22
+msgid ""
+"%s is owned by uid %s, the router runs as uid %s and cannot write routerInfos"
+msgstr ""
+"%s pertenece al uid %s, el router se ejecuta como uid %s y no puede escribir "
+"routerInfos"
+
+#: .container/user/test.d/2480-check-netdb-owner.sh:26
+msgid "%s is owned and writable by uid %s"
+msgstr "%s pertenece al uid %s y es escribible por él"
+
 #: .container/user/test.d/2500-check-eepsite-tunnel.sh:14
 msgid "Eepsite disabled, skipping tunnel check"
 msgstr "Eepsite deshabilitado, se omite la comprobación del túnel"
@@ -332,8 +351,8 @@ msgstr "Los túneles de eepsite están aplicados en el directorio del rúter (%s
 msgid ""
 "mirrors.d eepsites: empty, two sites and a malformed file behave as declared"
 msgstr ""
-"Eepsites de mirrors.d: vacío, dos sitios y un archivo malformado se comportan "
-"como se declara"
+"Eepsites de mirrors.d: vacío, dos sitios y un archivo malformado se "
+"comportan como se declara"
 
 #: .container/user/test.d/2600-check-subscriptions.sh:14
 msgid "Addressbook subscriptions missing or empty: %s"

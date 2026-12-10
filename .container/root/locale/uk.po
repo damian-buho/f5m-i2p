@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: f5m-i2p\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/f5m-i2p/issues\n"
-"POT-Creation-Date: 2026-11-27 22:20+0000\n"
+"POT-Creation-Date: 2026-12-10 09:20+0000\n"
 "PO-Revision-Date: 2026-02-18 00:00+0000\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -55,7 +55,9 @@ msgstr "Пропускаю файл дзеркал без цілі host:port: %s
 
 #: .container/user/entrypoint.d/200-prepare-eepsites.sh:87
 msgid "No eepsite target: set F5M_I2P_EEPSITE_TARGET or mount a mirrors.d site"
-msgstr "Немає цілі eepsite: задайте F5M_I2P_EEPSITE_TARGET або змонтуйте сайт mirrors.d"
+msgstr ""
+"Немає цілі eepsite: задайте F5M_I2P_EEPSITE_TARGET або змонтуйте сайт "
+"mirrors.d"
 
 #: .container/user/entrypoint.d/200-prepare-eepsites.sh:104
 msgid "Loading eepsite identity for %s from secret %s"
@@ -73,7 +75,9 @@ msgstr "Призначення eepsite %s: %s (ключ %s)"
 
 #: .container/user/entrypoint.d/200-prepare-eepsites.sh:147
 msgid "Eepsite %s identity at %s, .b32.i2p available after tunnel startup"
-msgstr "Ідентичність eepsite %s у %s, адреса .b32.i2p буде доступна після запуску тунелю"
+msgstr ""
+"Ідентичність eepsite %s у %s, адреса .b32.i2p буде доступна після запуску "
+"тунелю"
 
 #: .container/user/entrypoint.d/200-prepare-eepsites.sh:157
 msgid "Dropped the tunnel of a site that is no longer declared: %s"
@@ -217,7 +221,9 @@ msgstr "Для генерації ключа використовується I2
 
 #: .container/user/command.d/generate-eepsite-key:29
 msgid "Failed to generate eepsite key: I2P Java is the only supported source"
-msgstr "Не вдалося згенерувати ключ eepsite: єдиним джерелом, що підтримується, є I2P Java"
+msgstr ""
+"Не вдалося згенерувати ключ eepsite: єдиним джерелом, що підтримується, є "
+"I2P Java"
 
 #: .container/user/command.d/generate-eepsite-key:36
 msgid "Eepsite key generated successfully"
@@ -299,6 +305,21 @@ msgstr "Оголошений набір змінних середовища та
 #: .container/user/test.d/2470-check-env-surface.sh:43
 msgid "Router var surface agrees with its readers (%s templates)"
 msgstr "Набір змінних відповідає своїм читачам (%s шаблонів)"
+
+#: .container/user/test.d/2480-check-netdb-owner.sh:16
+msgid "%s is missing, a shared netdb volume would be created root-owned"
+msgstr ""
+"%s відсутній, спільний том netdb буде створено з власником root"
+
+#: .container/user/test.d/2480-check-netdb-owner.sh:22
+msgid ""
+"%s is owned by uid %s, the router runs as uid %s and cannot write routerInfos"
+msgstr ""
+"%s належить uid %s, роутер працює від uid %s і не може записувати routerInfos"
+
+#: .container/user/test.d/2480-check-netdb-owner.sh:26
+msgid "%s is owned and writable by uid %s"
+msgstr "%s належить uid %s і доступний йому для запису"
 
 #: .container/user/test.d/2500-check-eepsite-tunnel.sh:14
 msgid "Eepsite disabled, skipping tunnel check"
