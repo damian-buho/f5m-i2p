@@ -13,7 +13,7 @@ projectfile:
     # primary ref of org.projectfile.sinks
     repository: docker.io/damianbuho/f5m-i2p
     # identity.version
-    tag: 0.11.0
+    tag: 0.11.1
     digest: ""
   # org.projectfile.deploy.default.router.shape
   shape: singleton
