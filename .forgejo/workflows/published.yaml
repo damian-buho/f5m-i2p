@@ -139,9 +139,9 @@ jobs:
         with:
           container: ${{ env.M6E_CONTAINER_INSTANCE }}
           run: test.d
-      - name: usage-check
-        if: vars.CI_SKIP_CONTAINER_IS_TESTED != 'true' && vars.CI_SKIP_USAGE_CHECK != 'true'
-        run: .makefile/container/scripts/usage-capture.sh --check --image --default-lang= es uk
+      - name: usage-check-image
+        if: vars.CI_SKIP_CONTAINER_IS_TESTED != 'true' && vars.CI_SKIP_USAGE_CHECK_IMAGE != 'true'
+        run: M6E_USAGE_RUNNER=.makefile/container/scripts/image-help.sh .makefile/core/scripts/usage-capture.sh --check --default-lang= es uk
       - name: dc-diagnose
         if: ${{ always() }}
         run: .makefile/container/scripts/compose-diagnose.sh
