@@ -162,7 +162,7 @@ jobs:
           run: test.d
       - name: usage-check-image
         if: vars.CI_SKIP_CONTAINER_IS_TESTED != 'true' && vars.CI_SKIP_USAGE_CHECK_IMAGE != 'true'
-        run: M6E_USAGE_RUNNER=.makefile/container/scripts/image-help.sh .makefile/core/scripts/usage-capture.sh --check --default-lang= es uk
+        run: M6E_USAGE_FORCE_RUNNER=Y M6E_USAGE_RUNNER=.makefile/container/scripts/image-help.sh .makefile/core/scripts/usage-capture.sh --check --default-lang= es uk
       - name: dc-diagnose
         if: ${{ always() }}
         run: .makefile/container/scripts/compose-diagnose.sh
