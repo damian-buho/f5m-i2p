@@ -1379,7 +1379,7 @@ Scan IaC for security misconfigurations
 
 Refresh the shared ClamAV virus database
 
-`auto-clamav db-update`
+`b19-cache-guard CLAMAV /app/.cache/clamav 0 -- auto-clamav db-update`
 
 > Image: D9T_MISC_TOOLS_IMAGE
 
@@ -1395,7 +1395,7 @@ Scan Git history for leaked secrets
 
 Update the grype vulnerability database
 
-`grype db update`
+`b19-cache-guard GRYPE /app/.cache/grype 0 -- grype db update`
 
 > Image: D9T_GO_TOOLS_IMAGE
 
@@ -1419,7 +1419,7 @@ Scan project source for vulnerabilities (grype)
 
 Mirror the offline OSV databases for the fleet’s ecosystems
 
-`osv-db-mirror`
+`b19-cache-guard OSV /app/.cache/osv 0 -- osv-db-mirror`
 
 > Image: D9T_GO_TOOLS_IMAGE
 
@@ -1435,7 +1435,7 @@ Scan dependencies against the OSV database
 
 Update the trivy vulnerability database
 
-`auto-trivy db-update`
+`b19-cache-guard TRIVY /app/.cache/trivy 0 -- auto-trivy db-update`
 
 > Image: D9T_GO_TOOLS_IMAGE
 
