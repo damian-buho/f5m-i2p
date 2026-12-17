@@ -56,7 +56,7 @@ jobs:
             M6E_IMAGE_PUBLISHED=kiota.ch/f5m/i2p:dev
             CI_IGNORE_VULNERABILITIES=${{ vars.CI_IGNORE_VULNERABILITIES }}
             M6E_SHARED_CACHE=Y
-          mounts: /app/data/ci-cache/grype-db:/app/.cache/grype:rw
+          mounts: /app/data/ci-cache/grype:/app/.cache/grype:rw
       - name: trivy-scan-registry
         if: (!cancelled()) && vars.CI_SKIP_IMAGE_IS_AUDITED != 'true' && vars.CI_SKIP_TRIVY_SCAN_REGISTRY != 'true'
         uses: projectfile/actions/run-tool@5ebde8f75c211a8847388e668bc47b0b34a26ac6 # v1
@@ -69,7 +69,7 @@ jobs:
             CI_IGNORE_VULNERABILITIES=${{ vars.CI_IGNORE_VULNERABILITIES }}
             M6E_SHARED_CACHE=Y
             TRIVY_CACHE_BACKEND
-          mounts: /app/data/ci-cache/trivy-db:/app/.cache/trivy:rw
+          mounts: /app/data/ci-cache/trivy:/app/.cache/trivy:rw
       - uses: forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4
         if: ${{ always() }}
         with:
@@ -153,7 +153,7 @@ jobs:
           env: |-
             CI_IGNORE_VULNERABILITIES=${{ vars.CI_IGNORE_VULNERABILITIES }}
             M6E_SHARED_CACHE=Y
-          mounts: /app/data/ci-cache/grype-db:/app/.cache/grype:rw
+          mounts: /app/data/ci-cache/grype:/app/.cache/grype:rw
       - name: osv-scanner-scan-source
         if: (!cancelled()) && vars.CI_SKIP_SOURCE_IS_SECURE != 'true' && vars.CI_SKIP_OSV_SCANNER_SCAN_SOURCE != 'true'
         uses: projectfile/actions/run-tool@5ebde8f75c211a8847388e668bc47b0b34a26ac6 # v1
@@ -177,7 +177,7 @@ jobs:
             CI_IGNORE_VULNERABILITIES=${{ vars.CI_IGNORE_VULNERABILITIES }}
             M6E_SHARED_CACHE=Y
             TRIVY_CACHE_BACKEND
-          mounts: /app/data/ci-cache/trivy-db:/app/.cache/trivy:rw
+          mounts: /app/data/ci-cache/trivy:/app/.cache/trivy:rw
       - uses: forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4
         if: ${{ always() }}
         with:
