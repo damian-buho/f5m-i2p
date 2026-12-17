@@ -10,8 +10,8 @@ apiVersion: v2
 name: i2p
 description: Community-maintained distribution of I2P based on B19/Java
 type: application
-version: 0.11.1
-appVersion: 0.11.1
+version: 0.11.2
+appVersion: 0.11.2
 kubeVersion: '>=1.30.0-0'
 sources:
   - https://github.com/damian-buho/f5m-i2p
@@ -33,5 +33,5 @@ dependencies:
 annotations:
   artifacthub.io/images: |
     - name: i2p
-      image: docker.io/damianbuho/f5m-i2p:0.11.1
+      image: docker.io/damianbuho/f5m-i2p:0.11.2
   artifacthub.io/license: MIT
